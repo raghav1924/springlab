@@ -1,0 +1,25 @@
+{
+  "name": "springlab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Interactive Spring Physics & Micro-Interaction Motion Studio with CSS linear() synthesis, SVG telemetry, and FastAPI preset engine",
+  "author": "Jatin Sharma <https://jatinsh.netlify.app/>",
+  "license": "MIT",
+  "scripts": {
+    "dev": "next dev -p 8080",
+    "build": "next build",
+    "start": "next start -p 8080",
+    "test": "node --test tests/physics.test.mjs"
+  },
+  "dependencies": {
+    "lucide-react": "^0.468.0",
+    "next": "^15.1.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.16"
+  }
+}
