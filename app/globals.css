@@ -4,70 +4,47 @@
 
 :root {
   color-scheme: light;
-  --bg-canvas: #f5f6f4;
-  --bg-card: #ffffff;
-  --bg-subtle: #f0f1ee;
-  --border-card: rgba(15, 23, 42, 0.08);
-  --text-primary: #111214;
-  --text-secondary: #64748b;
-  --accent-lime: #c7f241;
-  --accent-ink: #111214;
 }
 
 html.dark {
   color-scheme: dark;
-  --bg-canvas: #0b0c0e;
-  --bg-card: #13151a;
-  --bg-subtle: #1a1d24;
-  --border-card: rgba(255, 255, 255, 0.08);
-  --text-primary: #f4f4f5;
-  --text-secondary: #94a3b8;
-  --accent-lime: #c7f241;
-  --accent-ink: #111214;
 }
 
 body {
-  background-color: var(--bg-canvas);
-  color: var(--text-primary);
+  background-color: #fafafa;
+  color: #09090b;
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
-  transition: background-color 220ms ease, color 220ms ease;
+  transition: background-color 200ms ease, color 200ms ease;
 }
 
-.bg-studio-dots {
-  background-image: radial-gradient(rgba(15, 23, 42, 0.08) 1px, transparent 1px);
-  background-size: 20px 20px;
-}
-html.dark .bg-studio-dots {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+html.dark body {
+  background-color: #09090b;
+  color: #fafafa;
 }
 
-.bg-hatch {
-  background-image: repeating-linear-gradient(
-    -45deg,
-    transparent,
-    transparent 4px,
-    rgba(15, 23, 42, 0.05) 4px,
-    rgba(15, 23, 42, 0.05) 8px
-  );
-}
-html.dark .bg-hatch {
-  background-image: repeating-linear-gradient(
-    -45deg,
-    transparent,
-    transparent 4px,
-    rgba(255, 255, 255, 0.06) 4px,
-    rgba(255, 255, 255, 0.06) 8px
-  );
+.bg-subtle-grid {
+  background-image:
+    linear-gradient(to right, rgba(9, 9, 11, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(9, 9, 11, 0.035) 1px, transparent 1px);
+  background-size: 24px 24px;
 }
 
+html.dark .bg-subtle-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+}
+
+/* Crisp shadcn-style range slider */
 input[type="range"].spring-slider {
   -webkit-appearance: none;
   appearance: none;
-  height: 6px;
+  height: 5px;
   border-radius: 999px;
-  background: #e2e8f0;
+  background: #e4e4e7;
   outline: none;
 }
+
 html.dark input[type="range"].spring-slider {
   background: #27272a;
 }
@@ -75,63 +52,38 @@ html.dark input[type="range"].spring-slider {
 input[type="range"].spring-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 18px;
-  height: 18px;
+  width: 16px;
+  height: 16px;
   border-radius: 999px;
-  background: #111214;
-  border: 2.5px solid #c7f241;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+  background: #ffffff;
+  border: 2px solid #09090b;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
   cursor: pointer;
   transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
 }
+
 html.dark input[type="range"].spring-slider::-webkit-slider-thumb {
-  background: #c7f241;
-  border: 2.5px solid #111214;
+  background: #09090b;
+  border: 2px solid #fafafa;
 }
 
 input[type="range"].spring-slider::-webkit-slider-thumb:hover {
-  transform: scale(1.16);
+  transform: scale(1.15);
 }
 
-@keyframes wordmark-flow {
+/* Metallic / halftone light-sweep animation for Planes-style giant footer wordmark */
+@keyframes metallic-sweep {
   0% {
-    background-position: 0% 50%;
+    transform: translateX(-35%);
   }
   50% {
-    background-position: 100% 50%;
+    transform: translateX(35%);
   }
   100% {
-    background-position: 0% 50%;
+    transform: translateX(-35%);
   }
 }
 
-.wordmark-animated {
-  background: linear-gradient(
-    90deg,
-    #111214 0%,
-    #475569 30%,
-    #84cc16 50%,
-    #475569 70%,
-    #111214 100%
-  );
-  background-size: 220% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: wordmark-flow 8s ease-in-out infinite;
-}
-
-html.dark .wordmark-animated {
-  background: linear-gradient(
-    90deg,
-    #27272a 0%,
-    #71717a 30%,
-    #c7f241 50%,
-    #71717a 70%,
-    #27272a 100%
-  );
-  background-size: 220% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+.animate-metallic-sweep {
+  animation: metallic-sweep 9s ease-in-out infinite;
 }
